@@ -1,0 +1,1103 @@
+/* 全局样式 */
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --info-color: #0dcaf0;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    --gradient-bg: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --hover-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 56px; /* 导航栏高度 */
+    background-color: #f5f7fa;
+}
+
+/* 导航栏样式 */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    transform: translateY(-2px);
+}
+
+/* 主内容区域 */
+.main-content {
+    min-height: calc(100vh - 56px);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 英雄区域 */
+.hero-section {
+    background: var(--gradient-bg) !important;
+    border-radius: 0 0 2rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 卡片样式 */
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.card-header {
+    background-color: rgba(13, 110, 253, 0.1);
+    border-bottom: 1px solid rgba(13, 110, 253, 0.2);
+    font-weight: 600;
+}
+
+/* 按钮样式 */
+.btn {
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    border-color: #0a58ca;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.btn-success:hover {
+    background-color: #157347;
+    border-color: #146c43;
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: #000;
+}
+
+.btn-warning:hover {
+    background-color: #ffca2c;
+    border-color: #ffc720;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    background-color: #bb2d3b;
+    border-color: #b02a37;
+    transform: translateY(-2px);
+}
+
+/* 表单样式 */
+.form-control, .form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* 匹配结果卡片 */
+.match-result-card {
+    transition: all 0.3s ease;
+}
+
+.match-result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.match-score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(13, 110, 253, 0.8);
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* 语音房间成员 */
+.voice-member {
+    transition: all 0.3s ease;
+}
+
+.voice-member:hover {
+    transform: scale(1.05);
+}
+
+.voice-member.speaking {
+    box-shadow: 0 0 15px rgba(25, 135, 84, 0.5);
+    border: 2px solid var(--success-color);
+}
+
+/* 社区帖子 */
+.post-card {
+    transition: all 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+}
+
+.post-meta {
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+}
+
+/* 兴趣小组 */
+.group-card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.group-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.group-cover {
+    height: 120px;
+    background-color: var(--primary-color);
+    position: relative;
+}
+
+.group-info {
+    position: relative;
+    margin-top: -40px;
+    padding: 0 1rem 1rem;
+}
+
+.group-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: var(--card-shadow);
+}
+
+/* 排行榜样式 */
+.ranking-item {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.ranking-item:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.ranking-number {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-right: 1rem;
+}
+
+.ranking-number.gold {
+    background-color: #ffd700;
+    color: #000;
+}
+
+.ranking-number.silver {
+    background-color: #c0c0c0;
+    color: #000;
+}
+
+.ranking-number.bronze {
+    background-color: #cd7f32;
+    color: #fff;
+}
+
+.ranking-number.other {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+.ranking-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 1rem;
+}
+
+/* 好友列表 */
+.friend-card {
+    transition: all 0.3s ease;
+}
+
+.friend-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--hover-shadow);
+}
+
+.friend-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    border: 2px solid white;
+}
+
+.friend-status.online {
+    background-color: var(--success-color);
+}
+
+.friend-status.offline {
+    background-color: var(--secondary-color);
+}
+
+.friend-status.in-game {
+    background-color: var(--warning-color);
+}
+
+/* 游戏战绩 */
+.game-stat-card {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    transition: all 0.3s ease;
+}
+
+.game-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 开黑记录 */
+.match-history-item {
+    transition: all 0.3s ease;
+}
+
+.match-history-item:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+}
+
+.match-result-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.match-result-badge.win {
+    background-color: rgba(25, 135, 84, 0.2);
+    color: var(--success-color);
+}
+
+.match-result-badge.lose {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: var(--danger-color);
+}
+
+/* 响应式设计和移动端适配 */
+
+/* 平板设备适配 */
+@media (max-width: 991.98px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .feature-card {
+        height: auto;
+    }
+    
+    .match-result-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .voice-member {
+        margin-bottom: 1rem;
+    }
+}
+
+/* 手机设备适配 */
+@media (max-width: 767.98px) {
+    /* 导航栏适配 */
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .navbar-toggler {
+        border-color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    
+    /* 英雄区域适配 */
+    .hero-section {
+        padding: 2rem 0;
+        text-align: center;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .hero-image {
+        margin-top: 2rem;
+    }
+    
+    /* 功能区域适配 */
+    .feature-card {
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+    
+    .feature-icon {
+        margin: 0 auto 1rem;
+    }
+    
+    /* 卡片适配 */
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .match-result-card {
+        margin-bottom: 1rem;
+    }
+    
+    .group-card {
+        margin-bottom: 1rem;
+    }
+    
+    .post-card {
+        margin-bottom: 1rem;
+    }
+    
+    .friend-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* 语音房间适配 */
+    .voice-room-controls {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .voice-member {
+        margin-bottom: 1rem;
+    }
+    
+    /* 排行榜样式适配 */
+    .ranking-item {
+        padding: 0.75rem;
+    }
+    
+    .ranking-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .ranking-number {
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        font-size: 0.8rem;
+    }
+    
+    /* 游戏统计卡片适配 */
+    .game-stat-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    /* 表单适配 */
+    .form-control, .form-select {
+        margin-bottom: 1rem;
+    }
+    
+    /* 模态框适配 */
+    .modal-dialog {
+        margin: 1rem;
+    }
+    
+    /* 个人中心适配 */
+    .profile-header {
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1rem;
+    }
+    
+    .profile-actions {
+        justify-content: center;
+    }
+    
+    /* 成就系统适配 */
+    .achievement-card {
+        margin-bottom: 1rem;
+    }
+    
+    /* 开黑记录适配 */
+    .match-history-item {
+        padding: 0.75rem;
+    }
+}
+
+/* 小屏手机设备适配 */
+@media (max-width: 575.98px) {
+    /* 导航栏适配 */
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+    
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+    
+    /* 英雄区域适配 */
+    .hero-section {
+        padding: 1.5rem 0;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .btn-hero {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    /* 功能区域适配 */
+    .feature-card {
+        padding: 1.5rem;
+    }
+    
+    /* 卡片适配 */
+    .card-body {
+        padding: 1rem;
+    }
+    
+    /* 语音房间适配 */
+    .voice-room-header {
+        padding: 1rem;
+    }
+    
+    .voice-room-controls {
+        padding: 1rem;
+    }
+    
+    .voice-member {
+        padding: 1rem;
+    }
+    
+    /* 排行榜样式适配 */
+    .ranking-number {
+        width: 25px;
+        height: 25px;
+        line-height: 25px;
+        font-size: 0.7rem;
+    }
+    
+    .ranking-avatar {
+        width: 35px;
+        height: 35px;
+    }
+    
+    /* 游戏统计卡片适配 */
+    .game-stat-card {
+        padding: 0.75rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+    }
+    
+    /* 个人中心适配 */
+    .profile-header {
+        padding: 1rem;
+    }
+    
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .profile-info {
+        margin-top: 1rem;
+    }
+    
+    /* 成就系统适配 */
+    .achievement-card {
+        padding: 1rem;
+    }
+    
+    /* 开黑记录适配 */
+    .match-history-item {
+        padding: 0.5rem;
+    }
+    
+    /* 表单适配 */
+    .form-control, .form-select {
+        font-size: 0.9rem;
+    }
+    
+    /* 模态框适配 */
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .modal-footer {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* 横屏适配 */
+@media (max-width: 767.98px) and (orientation: landscape) {
+    .hero-section {
+        padding: 1rem 0;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .hero-image {
+        margin-top: 1rem;
+        max-height: 200px;
+    }
+}
+
+/* 高分辨率屏幕适配 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* 图标和字体优化 */
+    .feature-icon {
+        font-size: 3rem;
+    }
+    
+    .hero-title {
+        font-weight: 700;
+    }
+}
+
+/* 暗色模式适配 */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #ffffff;
+    }
+    
+    .bg-light {
+        background-color: #1e1e1e !important;
+    }
+    
+    .text-muted {
+        color: #b0b0b0 !important;
+    }
+    
+    .card {
+        background-color: #1e1e1e;
+        border-color: #333333;
+    }
+    
+    .navbar {
+        background-color: #1e1e1e !important;
+    }
+    
+    .modal-content {
+        background-color: #1e1e1e;
+        color: #ffffff;
+    }
+    
+    .form-control {
+        background-color: #2a2a2a;
+        border-color: #444444;
+        color: #ffffff;
+    }
+    
+    .form-control:focus {
+        background-color: #2a2a2a;
+        border-color: #0d6efd;
+        color: #ffffff;
+    }
+    
+    .form-select {
+        background-color: #2a2a2a;
+        border-color: #444444;
+        color: #ffffff;
+    }
+    
+    .btn-outline-primary {
+        border-color: #0d6efd;
+        color: #0d6efd;
+    }
+    
+    .btn-outline-primary:hover {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+    
+    .btn-outline-secondary {
+        border-color: #6c757d;
+        color: #6c757d;
+    }
+    
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        border-color: #6c757d;
+    }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+    .btn {
+        min-height: 44px;
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1rem;
+    }
+    
+    .card {
+        transition: none;
+    }
+    
+    .card:hover {
+        transform: none;
+    }
+    
+    .feature-card {
+        transition: none;
+    }
+    
+    .feature-card:hover {
+        transform: none;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+}
+
+/* 动画和过渡效果优化 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .navbar,
+    .btn,
+    .modal,
+    .toast-container {
+        display: none !important;
+    }
+    
+    .card {
+        border: 1px solid #000;
+        break-inside: avoid;
+    }
+    
+    .page {
+        break-inside: avoid;
+    }
+}
+
+/* 页面加载动画 */
+body {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+/* 导航栏滚动效果 */
+.navbar.scrolled {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s ease;
+}
+
+/* 按钮波纹效果 */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    transform: scale(0);
+    animation: ripple-animation 0.6s ease-out;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* 平滑滚动 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 页面切换动画 */
+.page {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.page.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 匹配卡片动画 */
+.match-result-card {
+    transition: all 0.3s ease;
+}
+
+.match-result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 匹配度标签动画 */
+.match-score {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 123, 255, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 语音房间成员动画 */
+.voice-member {
+    transition: all 0.3s ease;
+}
+
+.voice-member:hover {
+    transform: scale(1.03);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 帖子卡片动画 */
+.post-card {
+    transition: all 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* 小组卡片动画 */
+.group-card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.group-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.group-card:hover .group-cover {
+    transform: scale(1.05);
+}
+
+.group-cover {
+    height: 120px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: transform 0.3s ease;
+}
+
+/* 排行榜样式增强 */
+.ranking-item {
+    transition: all 0.3s ease;
+}
+
+.ranking-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+/* 成就进度条动画 */
+.progress-bar {
+    transition: width 1s ease-in-out;
+}
+
+/* 好友卡片动画 */
+.friend-card {
+    transition: all 0.3s ease;
+}
+
+.friend-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* 游戏统计卡片动画 */
+.game-stat-card {
+    transition: all 0.3s ease;
+}
+
+.game-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 开黑记录项动画 */
+.match-history-item {
+    transition: all 0.3s ease;
+}
+
+.match-history-item:hover {
+    background-color: #f8f9fa;
+    transform: translateX(5px);
+}
+
+/* 模态框动画增强 */
+.modal.fade .modal-dialog {
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    transform: translate(0, -50px);
+    opacity: 0;
+}
+
+.modal.show .modal-dialog {
+    transform: translate(0, 0);
+    opacity: 1;
+}
+
+/* 表单输入框焦点效果 */
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* 导航链接悬停效果 */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #667eea;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 80%;
+}
+
+/* 按钮悬停效果增强 */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 徽章动画 */
+.badge {
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    transform: scale(1.1);
+}
+
+/* Toast 通知动画 */
+.toast {
+    transition: all 0.3s ease;
+    transform: translateY(100px);
+    opacity: 0;
+}
+
+.toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* 页面加载指示器 */
+.loading-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite linear;
+    z-index: 9999;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 200% 0%;
+    }
+}

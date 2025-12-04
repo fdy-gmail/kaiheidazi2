@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开黑搭子 - 游戏开黑交友平台</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-gamepad me-2"></i>
+                <span class="fw-bold">开黑搭子</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" data-page="home">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#match" data-page="match">智能匹配</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#voice" data-page="voice">语音开黑</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#community" data-page="community">游戏社区</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#profile" data-page="profile">个人中心</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <button id="loginBtn" class="btn btn-outline-light">登录/注册</button>
+                        <div id="userInfo" class="dropdown d-none">
+                            <a class="nav-link dropdown-toggle text-white" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i>
+                                <span id="username">用户</span>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#profile" data-page="profile">个人中心</a></li>
+                                <li><a class="dropdown-item" href="#" id="logoutBtn">退出登录</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 首页 -->
+        <div id="home" class="page active">
+            <div class="hero-section bg-gradient text-white py-5">
+                <div class="container text-center">
+                    <h1 class="display-4 fw-bold mb-4">找到你的游戏搭子</h1>
+                    <p class="lead mb-4">智能匹配，语音开黑，让游戏更有趣</p>
+                    <button class="btn btn-light btn-lg px-4 py-2" id="startMatchingBtn">立即开始匹配</button>
+                </div>
+            </div>
+            
+            <div class="container py-5">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                                <h5 class="card-title">智能匹配</h5>
+                                <p class="card-text">基于游戏偏好、段位和在线时间的精准匹配系统</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="fas fa-microphone fa-3x text-success mb-3"></i>
+                                <h5 class="card-title">语音开黑</h5>
+                                <p class="card-text">高质量语音聊天，支持多人同时在线交流</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <i class="fas fa-users fa-3x text-warning mb-3"></i>
+                                <h5 class="card-title">游戏社区</h5>
+                                <p class="card-text">加入兴趣小组，分享游戏心得，结识游戏好友</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 智能匹配页面 -->
+        <div id="match" class="page">
+            <div class="container py-5">
+                <h2 class="mb-4">智能匹配</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">匹配设置</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="matchForm">
+                                    <div class="mb-3">
+                                        <label for="gameType" class="form-label">游戏类型</label>
+                                        <select class="form-select" id="gameType">
+                                            <option value="">请选择游戏类型</option>
+                                            <option value="王者荣耀">王者荣耀</option>
+                                            <option value="英雄联盟">英雄联盟</option>
+                                            <option value="和平精英">和平精英</option>
+                                            <option value="原神">原神</option>
+                                            <option value="绝地求生">绝地求生</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="gameLevel" class="form-label">游戏段位</label>
+                                        <select class="form-select" id="gameLevel">
+                                            <option value="">请选择段位</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="onlineTime" class="form-label">在线时间</label>
+                                        <select class="form-select" id="onlineTime" required>
+                                            <option value="">请选择时间</option>
+                                            <option value="上午">上午 (9:00-12:00)</option>
+                                            <option value="下午">下午 (12:00-18:00)</option>
+                                            <option value="晚上">晚上 (18:00-24:00)</option>
+                                            <option value="深夜">深夜 (0:00-6:00)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="playStyle" class="form-label">游戏风格</label>
+                                        <select class="form-select" id="playStyle">
+                                            <option value="">请选择风格</option>
+                                            <option value="娱乐">娱乐休闲</option>
+                                            <option value="竞技">竞技上分</option>
+                                            <option value="社交">社交聊天</option>
+                                            <option value="教学">新手教学</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">开始匹配</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">匹配结果</h5>
+                                <span id="matchStatus" class="badge bg-secondary">未开始</span>
+                            </div>
+                            <div class="card-body">
+                                <div id="matchResults" class="row g-3">
+                                    <div class="col-12 text-center text-muted py-5">
+                                        <i class="fas fa-search fa-3x mb-3"></i>
+                                        <p>请先设置匹配条件，然后点击"开始匹配"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 语音开黑页面 -->
+        <div id="voice" class="page">
+            <div class="container py-5">
+                <h2 class="mb-4">语音开黑</h2>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">语音房间</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="voiceRoom" class="text-center py-5">
+                                    <i class="fas fa-microphone-slash fa-3x text-muted mb-3"></i>
+                                    <p class="text-muted">请先匹配成功后，点击"开始开黑"按钮</p>
+                                    <button id="createVoiceRoom" class="btn btn-primary" disabled>创建语音房间</button>
+                                </div>
+                                <div id="voiceRoomActive" class="d-none">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="card bg-light">
+                                                <div class="card-body text-center">
+                                                    <i class="fas fa-user fa-2x mb-2"></i>
+                                                    <h6>我</h6>
+                                                    <div class="btn-group" role="group">
+                                                        <button class="btn btn-outline-secondary" id="muteBtn">
+                                                            <i class="fas fa-microphone"></i>
+                                                        </button>
+                                                        <button class="btn btn-outline-secondary" id="speakerBtn">
+                                                            <i class="fas fa-volume-up"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="voiceRoomMembers" class="col-md-6">
+                                            <!-- 动态添加房间成员 -->
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button id="leaveVoiceRoom" class="btn btn-danger">退出语音房间</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">快捷操作</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-success" id="quickMatchBtn">
+                                        <i class="fas fa-bolt me-2"></i>快速匹配
+                                    </button>
+                                    <button class="btn btn-info" id="inviteFriendBtn">
+                                        <i class="fas fa-user-plus me-2"></i>邀请好友
+                                    </button>
+                                    <button class="btn btn-warning" id="voiceSettingsBtn">
+                                        <i class="fas fa-cog me-2"></i>语音设置
+                                    </button>
+                                </div>
+                                
+                                <hr>
+                                
+                                <h6>最近开黑记录</h6>
+                                <div id="recentVoiceHistory" class="list-group">
+                                    <div class="list-group-item text-center text-muted py-3">
+                                        暂无开黑记录
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏社区页面 -->
+        <div id="community" class="page">
+            <div class="container py-5">
+                <h2 class="mb-4">游戏社区</h2>
+                <ul class="nav nav-tabs mb-4" id="communityTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="posts-tab" data-bs-toggle="tab" data-bs-target="#posts" type="button" role="tab">热门帖子</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="groups-tab" data-bs-toggle="tab" data-bs-target="#groups" type="button" role="tab">兴趣小组</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="ranking-tab" data-bs-toggle="tab" data-bs-target="#ranking" type="button" role="tab">成就排行</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="communityTabsContent">
+                    <div class="tab-pane fade show active" id="posts" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">发布新帖子</h5>
+                                        <form id="newPostForm">
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control" id="postTitle" placeholder="帖子标题">
+                                            </div>
+                                            <div class="mb-3">
+                                                <select class="form-select" id="postGame">
+                                                    <option value="">选择游戏</option>
+                                                    <option value="王者荣耀">王者荣耀</option>
+                                                    <option value="英雄联盟">英雄联盟</option>
+                                                    <option value="和平精英">和平精英</option>
+                                                    <option value="原神">原神</option>
+                                                    <option value="绝地求生">绝地求生</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <textarea class="form-control" id="postContent" rows="3" placeholder="分享你的游戏心得..."></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">发布</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                                <div id="postsList" class="list-group">
+                                    <!-- 动态加载帖子列表 -->
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">热门话题</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="list-group list-group-flush">
+                                            <a href="#" class="list-group-item list-group-item-action">#王者荣耀新赛季</a>
+                                            <a href="#" class="list-group-item list-group-item-action">#英雄联盟S13</a>
+                                            <a href="#" class="list-group-item list-group-item-action">#和平精英新地图</a>
+                                            <a href="#" class="list-group-item list-group-item-action">#原神4.0版本</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="groups" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <h5 class="card-title">创建兴趣小组</h5>
+                                        <form id="newGroupForm">
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control" id="groupName" placeholder="小组名称">
+                                            </div>
+                                            <div class="mb-3">
+                                                <select class="form-select" id="groupGame">
+                                                    <option value="">选择游戏</option>
+                                                    <option value="王者荣耀">王者荣耀</option>
+                                                    <option value="英雄联盟">英雄联盟</option>
+                                                    <option value="和平精英">和平精英</option>
+                                                    <option value="原神">原神</option>
+                                                    <option value="绝地求生">绝地求生</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <textarea class="form-control" id="groupDesc" rows="3" placeholder="小组简介..."></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">创建</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                                <div id="groupsList" class="row g-3">
+                                    <!-- 动态加载小组列表 -->
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">我加入的小组</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="myGroups" class="list-group">
+                                            <div class="list-group-item text-center text-muted py-3">
+                                                暂未加入任何小组
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-pane fade" id="ranking" role="tabpanel">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">成就排行榜</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="nav nav-pills mb-3" id="rankingTabs" role="tablist">
+                                            <li class="nav-item" role="presentation">
+                                                <button class="nav-link active" id="king-glory-tab" data-bs-toggle="tab" data-bs-target="#king-glory" type="button" role="tab">王者荣耀</button>
+                                            </li>
+                                            <li class="nav-item" role="presentation">
+                                                <button class="nav-link" id="lol-tab" data-bs-toggle="tab" data-bs-target="#lol" type="button" role="tab">英雄联盟</button>
+                                            </li>
+                                            <li class="nav-item" role="presentation">
+                                                <button class="nav-link" id="pubg-tab" data-bs-toggle="tab" data-bs-target="#pubg" type="button" role="tab">绝地求生</button>
+                                            </li>
+                                        </ul>
+                                        
+                                        <div class="tab-content" id="rankingTabsContent">
+                                            <div class="tab-pane fade show active" id="king-glory" role="tabpanel">
+                                                <div id="kingGloryRanking" class="list-group">
+                                                    <!-- 动态加载排行榜 -->
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="lol" role="tabpanel">
+                                                <div id="lolRanking" class="list-group">
+                                                    <!-- 动态加载排行榜 -->
+                                                </div>
+                                            </div>
+                                            <div class="tab-pane fade" id="pubg" role="tabpanel">
+                                                <div id="pubgRanking" class="list-group">
+                                                    <!-- 动态加载排行榜 -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="mb-0">我的成就</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="myAchievements">
+                                            <!-- 动态加载用户成就 -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人中心页面 -->
+        <div id="profile" class="page">
+            <div class="container py-5">
+                <h2 class="mb-4">个人中心</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <img src="https://picsum.photos/seed/avatar/150/150.jpg" class="rounded-circle mb-3" alt="用户头像" id="userAvatar">
+                                <h5 id="profileUsername">用户名</h5>
+                                <p class="text-muted" id="profileLevel">段位：未设置</p>
+                                <button class="btn btn-sm btn-outline-primary" id="editProfileBtn">编辑资料</button>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>游戏偏好</span>
+                                    <span id="profileGamePref">未设置</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>在线时间</span>
+                                    <span id="profileOnlineTime">未设置</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>加入时间</span>
+                                    <span id="profileJoinDate">2023-10-01</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <ul class="nav nav-tabs mb-4" id="profileTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="stats-tab" data-bs-toggle="tab" data-bs-target="#stats" type="button" role="tab">游戏战绩</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="friends-tab" data-bs-toggle="tab" data-bs-target="#friends" type="button" role="tab">好友列表</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab">开黑记录</button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content" id="profileTabsContent">
+                            <div class="tab-pane fade show active" id="stats" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">游戏战绩</h5>
+                                        <div id="gameStats" class="row g-3">
+                                            <!-- 动态加载游戏战绩 -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="friends" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h5 class="card-title mb-0">好友列表</h5>
+                                            <button class="btn btn-sm btn-primary" id="addFriendBtn">添加好友</button>
+                                        </div>
+                                        <div id="friendsList" class="row g-3">
+                                            <!-- 动态加载好友列表 -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="history" role="tabpanel">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">开黑记录</h5>
+                                        <div id="matchHistory" class="list-group">
+                                            <!-- 动态加载开黑记录 -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 登录/注册模态框 -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalTitle">登录</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-pills mb-3" id="authTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-form" type="button" role="tab">登录</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-form" type="button" role="tab">注册</button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content" id="authTabsContent">
+                        <div class="tab-pane fade show active" id="login-form" role="tabpanel">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginPhone" class="form-label">手机号</label>
+                                    <input type="tel" class="form-control" id="loginPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">密码</label>
+                                    <input type="password" class="form-control" id="loginPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">登录</button>
+                            </form>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="register-form" role="tabpanel">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label for="registerUsername" class="form-label">用户名</label>
+                                    <input type="text" class="form-control" id="registerUsername" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registerPhone" class="form-label">手机号</label>
+                                    <input type="tel" class="form-control" id="registerPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registerPassword" class="form-label">密码</label>
+                                    <input type="password" class="form-control" id="registerPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registerConfirmPassword" class="form-label">确认密码</label>
+                                    <input type="password" class="form-control" id="registerConfirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">注册</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 编辑资料模态框 -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">编辑个人资料</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProfileForm">
+                        <div class="mb-3">
+                            <label for="editUsername" class="form-label">用户名</label>
+                            <input type="text" class="form-control" id="editUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editGamePreference" class="form-label">游戏偏好</label>
+                            <select class="form-select" id="editGamePreference" required>
+                                <option value="">请选择游戏</option>
+                                <option value="王者荣耀">王者荣耀</option>
+                                <option value="英雄联盟">英雄联盟</option>
+                                <option value="和平精英">和平精英</option>
+                                <option value="原神">原神</option>
+                                <option value="绝地求生">绝地求生</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editLevel" class="form-label">游戏段位</label>
+                            <select class="form-select" id="editLevel" required>
+                                <option value="">请选择段位</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editOnlineTime" class="form-label">在线时间</label>
+                            <select class="form-select" id="editOnlineTime" required>
+                                <option value="">请选择时间</option>
+                                <option value="上午">上午 (9:00-12:00)</option>
+                                <option value="下午">下午 (12:00-18:00)</option>
+                                <option value="晚上">晚上 (18:00-24:00)</option>
+                                <option value="深夜">深夜 (0:00-6:00)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">保存</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="js/app.js"></script>
+    <!-- Toast 通知容器 -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+    
+    <!-- 页面加载指示器 -->
+    <div class="loading-indicator" id="loadingIndicator"></div>
+</body>
+</html>
